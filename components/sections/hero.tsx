@@ -2,133 +2,69 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, FileDown, MessageCircle, Sparkles } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowDown, ArrowDownToLine, ArrowUpRight, MapPin } from "lucide-react";
 import { GlowButton } from "@/components/ui/glow-button";
+import { Reveal } from "@/components/ui/reveal";
 import { SocialLinks } from "@/components/ui/social-links";
-import { heroRoles, profile, whatsappHref } from "@/lib/portfolio-data";
+import { heroRoles, profile } from "@/lib/portfolio-data";
 
 export function Hero() {
   const [roleIndex, setRoleIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const reduced = useReducedMotion();
 
   useEffect(() => {
-    const timer = window.setInterval(() => {
-      setRoleIndex((index) => (index + 1) % heroRoles.length);
-    }, 2400);
-
+    if (reduced || paused) return;
+    const timer = window.setInterval(() => setRoleIndex(i => (i + 1) % heroRoles.length), 4200);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [reduced, paused]);
 
   return (
-    <section
-      id="home"
-      className="section-shell flex min-h-screen items-center pt-32 sm:pt-36 lg:pt-28"
-    >
-      <div className="grid w-full items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
-        <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, ease: "easeOut" }}
-          className="relative"
-        >
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-cyanGlow/25 bg-cyanGlow/10 px-4 py-2 text-sm font-semibold text-cyanGlow">
-            <Sparkles size={16} aria-hidden="true" />
-            Available for impactful developer opportunities
+    <section id="home" className="hero section-shell" aria-labelledby="hero-title">
+      <div className="hero-copy">
+        <Reveal eager>
+          <div className="availability"><span className="status-dot" />Available for developer opportunities</div>
+          <p className="hero-intro">Hello, I&apos;m <strong>{profile.name}.</strong></p>
+        </Reveal>
+        <Reveal eager delay={0.1}>
+          <h1 id="hero-title">Full-stack<br /><span>developer<span className="accent-text">.</span></span></h1>
+          <p className="hero-headline">{profile.headline}</p>
+          <p className="hero-summary">{profile.summary}</p>
+        </Reveal>
+        <Reveal eager delay={0.18} className="hero-actions">
+          <GlowButton href="#projects">Explore my work <ArrowUpRight size={18} aria-hidden="true" /></GlowButton>
+          <GlowButton href={profile.cvHref} variant="glass" download><ArrowDownToLine size={18} aria-hidden="true" /> Download CV</GlowButton>
+        </Reveal>
+        <Reveal eager delay={0.25} className="hero-socials">
+          <SocialLinks />
+          <a className="text-link" href="#contact">Get in touch <ArrowUpRight size={15} aria-hidden="true" /></a>
+        </Reveal>
+      </div>
+      <Reveal className="hero-visual" eager delay={0.16}>
+        <div className="portrait-card">
+          <div className="portrait-image">
+            <Image src="/assets/profile-orbit.svg" alt="Yassine Azouanat — original developer profile illustration" width={1200} height={1200} priority sizes="(max-width: 760px) 90vw, 420px" />
           </div>
-
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.28em] text-slate-400">
-            {profile.role}
-          </p>
-
-          <h1 className="text-balance text-5xl font-black leading-[1.05] text-white sm:text-6xl lg:text-7xl">
-            {profile.name}
-          </h1>
-          <p className="mt-5 max-w-3xl text-balance bg-gradient-to-r from-cyanGlow via-sky-200 to-electricBlue bg-clip-text text-3xl font-black leading-[1.1] text-transparent sm:text-4xl lg:text-5xl">
-            {profile.headline}
-          </p>
-
-          <div className="mt-6 flex min-h-9 items-center gap-3 text-lg font-semibold text-slate-200 sm:text-2xl">
-            <span className="text-slate-500">I am a</span>
-            <AnimatePresence mode="wait">
-              <motion.span
-                key={heroRoles[roleIndex]}
-                initial={{ opacity: 0, y: 12, filter: "blur(8px)" }}
-                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                exit={{ opacity: 0, y: -12, filter: "blur(8px)" }}
-                transition={{ duration: 0.36 }}
-                className="text-cyanGlow"
-              >
-                {heroRoles[roleIndex]}
+          <div className="portrait-caption">
+            <div><strong>{profile.name}</strong><span>{profile.role}</span></div>
+            <span className="portrait-location"><MapPin size={15} aria-hidden="true" />{profile.location}</span>
+          </div>
+        </div>
+        <div className="role-line">
+          <span className="role-prompt" aria-hidden="true">~/</span>
+          <span className="sr-only">{heroRoles.join(", ")}</span>
+          <div className="rotating-role" aria-hidden="true">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span key={heroRoles[reduced ? 0 : roleIndex]} initial={reduced ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: reduced ? 0 : 0.22 }}>
+                {heroRoles[reduced ? 0 : roleIndex]}
               </motion.span>
             </AnimatePresence>
           </div>
-
-          <p className="mt-6 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
-            {profile.summary} I enjoy turning structured ideas into polished web
-            experiences, secure APIs, and tested systems that feel fast and dependable.
-          </p>
-
-          <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-            <GlowButton href={profile.cvHref} download aria-label="Download Yassine Azouanat CV">
-              <FileDown size={18} aria-hidden="true" />
-              Download CV
-            </GlowButton>
-            <GlowButton
-              href={whatsappHref}
-              target="_blank"
-              rel="noreferrer"
-              variant="glass"
-              aria-label="Contact Yassine on WhatsApp"
-            >
-              <MessageCircle size={18} aria-hidden="true" />
-              Contact me on WhatsApp
-            </GlowButton>
-          </div>
-
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <SocialLinks />
-            <a
-              href="#projects"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-slate-300 transition hover:text-cyanGlow"
-            >
-              View projects
-              <ArrowRight size={16} aria-hidden="true" />
-            </a>
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, scale: 0.94, y: 28 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.12, ease: "easeOut" }}
-          className="relative mx-auto w-full max-w-[520px]"
-        >
-          <div className="absolute -inset-6 rounded-full bg-cyanGlow/20 blur-3xl" aria-hidden="true" />
-          <div className="gradient-border glass relative overflow-hidden rounded-lg p-4">
-            <div className="absolute right-6 top-6 z-10 rounded-full border border-cyanGlow/30 bg-slate-950/70 px-3 py-1 text-xs font-semibold text-cyanGlow backdrop-blur">
-              Kenitra, Morocco
-            </div>
-            <Image
-              src="/assets/profile-orbit.svg"
-              alt="Futuristic developer profile visual for Yassine Azouanat"
-              width={1200}
-              height={1200}
-              priority
-              className="aspect-square rounded object-cover"
-            />
-            <div className="mt-4 grid grid-cols-2 gap-3">
-              <div className="rounded border border-white/10 bg-white/[0.04] p-4">
-                <p className="text-2xl font-black text-white">B2</p>
-                <p className="mt-1 text-xs text-slate-400">French & English</p>
-              </div>
-              <div className="rounded border border-white/10 bg-white/[0.04] p-4">
-                <p className="text-2xl font-black text-white">430</p>
-                <p className="mt-1 text-xs text-slate-400">TCF score</p>
-              </div>
-            </div>
-          </div>
-        </motion.div>
-      </div>
+          <button className="role-pause" type="button" aria-label={paused ? "Resume role animation" : "Pause role animation"} onClick={() => setPaused(v => !v)}>{paused ? "Play" : "Pause"}</button>
+        </div>
+      </Reveal>
+      <a href="#about" className="hero-scroll" aria-label="Scroll to about"><ArrowDown size={16} aria-hidden="true" /></a>
     </section>
   );
 }

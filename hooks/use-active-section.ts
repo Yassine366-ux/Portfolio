@@ -6,34 +6,33 @@ export function useActiveSection(sectionIds: string[]) {
   const [activeSection, setActiveSection] = useState(sectionIds[0] ?? "");
 
   useEffect(() => {
-    if (!sectionIds.length) {
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-
-        if (visible?.target.id) {
-          setActiveSection(visible.target.id);
-        }
-      },
-      {
-        rootMargin: "-42% 0px -48% 0px",
-        threshold: [0.1, 0.25, 0.5, 0.75]
+    let frame = 0;
+    const update = () => {
+      const offset = Math.min(window.innerHeight * 0.3, 200);
+      const sections = sectionIds.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => el !== null);
+      let active = sections[0]?.id ?? "";
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= offset) active = section.id;
       }
-    );
-
-    sectionIds.forEach((id) => {
-      const element = document.getElementById(id);
-      if (element) {
-        observer.observe(element);
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8) {
+        active = sections.at(-1)?.id ?? active;
       }
-    });
-
-    return () => observer.disconnect();
+      setActiveSection(active);
+    };
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    window.addEventListener("hashchange", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("hashchange", onScroll);
+    };
   }, [sectionIds]);
 
   return activeSection;

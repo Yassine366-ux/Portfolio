@@ -9,20 +9,19 @@ import { ServicesSection } from "@/components/sections/services";
 import { SkillsSection } from "@/components/sections/skills";
 import { StatsSection } from "@/components/sections/stats";
 import { TestimonialsSection } from "@/components/sections/testimonials";
-import { ParticleBackground } from "@/components/ui/particle-background";
 
 export function PortfolioPage() {
   return (
     <>
-      <ParticleBackground />
+      <a href="#main-content" className="skip-link">Skip to main content</a>
       <Navbar />
-      <main>
+      <main id="main-content">
         <Hero />
         <StatsSection />
         <AboutSection />
+        <ProjectsSection />
         <SkillsSection />
         <ServicesSection />
-        <ProjectsSection />
         <ExperienceTimeline />
         <TestimonialsSection />
         <ContactSection />

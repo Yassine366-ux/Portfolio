@@ -51,7 +51,7 @@ export const whatsappHref = `https://wa.me/${profile.phoneRaw}?text=${profile.wh
 export const socials = [
   {
     label: "LinkedIn",
-    href: "linkedin.com/in/yassine-azouanat-9373a3351",
+    href: "https://linkedin.com/in/yassine-azouanat-9373a3351",
     icon: "linkedin"
   },
   {
@@ -74,9 +74,10 @@ export const socials = [
 export const navItems: NavItem[] = [
   { label: "Home", href: "#home", id: "home" },
   { label: "About", href: "#about", id: "about" },
-  { label: "Skills", href: "#skills", id: "skills" },
   { label: "Projects", href: "#projects", id: "projects" },
+  { label: "Skills", href: "#skills", id: "skills" },
   { label: "Experience", href: "#experience", id: "experience" },
+  { label: "Education", href: "#education", id: "education" },
   { label: "Contact", href: "#contact", id: "contact" }
 ];
 
@@ -334,7 +335,7 @@ export const contactCards = [
   {
     label: "Phone",
     value: profile.phoneDisplay,
-    href: `tel:${profile.phoneRaw}`,
+    href: `tel:+${profile.phoneRaw}`,
     icon: "phone"
   },
   {
