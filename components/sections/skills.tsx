@@ -1,49 +1,130 @@
 "use client";
-
-import { motion } from "framer-motion";
+import { useState, type CSSProperties } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ChevronDown } from "lucide-react";
+import { TechnologyIcon } from "@/components/ui/technology-icon";
 import { SectionHeader } from "@/components/ui/section-header";
-import { skills } from "@/lib/portfolio-data";
+import {
+  categories,
+  featured,
+  type Skill,
+  type SkillGroup,
+} from "@/lib/skills";
+import { brands } from "@/lib/technologies";
 
-export function SkillsSection() {
+const filters = ["Featured", ...Object.keys(categories)];
+function SkillCard({ skill, index }: { skill: Skill; index: number }) {
+  const reduced = useReducedMotion();
   return (
-    <section id="skills" className="section-shell scroll-mt-28 py-20">
-      <SectionHeader
-        eyebrow="Skills"
-        title="A practical stack for secure, maintainable full-stack products."
-        description="The CV combines backend depth, modern frontend tools, databases, algorithms, and testing habits."
-      />
-
-      <div className="mt-12 grid gap-5 md:grid-cols-2">
-        {skills.map((skill, index) => (
-          <motion.div
-            key={skill.name}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.5, delay: index * 0.04 }}
-            className="glass rounded-lg p-5 transition duration-300 hover:border-cyanGlow/45 hover:shadow-glow"
+    <motion.li
+      initial={reduced ? false : { opacity: 0, y: 10 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{
+        duration: reduced ? 0 : 0.32,
+        delay: reduced ? 0 : (index % 6) * 0.045,
+      }}
+    >
+      <div
+        className="tech-tile"
+        title={skill.tip}
+        style={
+          {
+            "--brand": brands[skill.name]?.[1] ?? "var(--accent)",
+          } as CSSProperties
+        }
+      >
+        <TechnologyIcon name={skill.name} />
+        <span>{skill.name}</span>
+      </div>
+    </motion.li>
+  );
+}
+function SkillGrid({ skills }: { skills: Skill[] }) {
+  return (
+    <ul className="tech-grid">
+      {skills.map((skill, index) => (
+        <SkillCard key={skill.name} skill={skill} index={index} />
+      ))}
+    </ul>
+  );
+}
+function SkillPanel({ groups }: { groups: SkillGroup[] }) {
+  const documented = groups
+    .map((group) => ({
+      ...group,
+      skills: group.skills.filter((skill) => skill.documented),
+    }))
+    .filter((group) => group.skills.length);
+  const topics = groups
+    .map((group) => ({
+      ...group,
+      skills: group.skills.filter((skill) => !skill.documented),
+    }))
+    .filter((group) => group.skills.length);
+  return (
+    <>
+      {documented.map((group) => (
+        <div key={group.name} className="skill-subgroup">
+          {documented.length > 1 && <h3>{group.name}</h3>}
+          <SkillGrid skills={group.skills} />
+        </div>
+      ))}
+      {topics.length > 0 && (
+        <div className="explore-skills">
+          <h3>Topics to explore</h3>
+          <p>Areas of interest beyond my documented projects and coursework.</p>
+          {topics.map((group) => (
+            <details key={group.name} open={!documented.length || undefined}>
+              <summary>
+                {group.name}
+                <ChevronDown size={16} aria-hidden="true" />
+              </summary>
+              <SkillGrid skills={group.skills} />
+            </details>
+          ))}
+        </div>
+      )}
+    </>
+  );
+}
+export function SkillsSection() {
+  const [active, setActive] = useState(filters[0]);
+  const reduced = useReducedMotion();
+  return (
+    <section id="skills" className="section-shell content-section">
+      <SectionHeader eyebrow="Technical skills" title="My development stack." />
+      <div
+        className="tech-filters"
+        role="group"
+        aria-label="Filter technical skills"
+      >
+        {filters.map((label) => (
+          <button
+            key={label}
+            type="button"
+            aria-pressed={label === active}
+            aria-controls="tech-panel"
+            onClick={() => setActive(label)}
           >
-            <div className="mb-4 flex items-center justify-between gap-4">
-              <div>
-                <h3 className="font-bold text-white">{skill.name}</h3>
-                <p className="text-sm text-slate-500">{skill.category}</p>
-              </div>
-              <span className="rounded-full border border-cyanGlow/20 bg-cyanGlow/10 px-3 py-1 text-xs font-semibold text-cyanGlow">
-                {skill.level}%
-              </span>
-            </div>
-            <div className="h-2 overflow-hidden rounded-full bg-slate-800">
-              <motion.div
-                className="h-full rounded-full bg-gradient-to-r from-cyanGlow to-electricBlue shadow-[0_0_22px_rgba(0,212,255,0.55)]"
-                initial={{ width: 0 }}
-                whileInView={{ width: `${skill.level}%` }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.9, delay: 0.1, ease: "easeOut" }}
-              />
-            </div>
-          </motion.div>
+            {label}
+          </button>
         ))}
       </div>
+      <motion.div
+        id="tech-panel"
+        key={active}
+        initial={reduced ? false : { opacity: 0, y: 5 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: reduced ? 0 : 0.2 }}
+      >
+        <span role="status" className="sr-only">
+          {active} skills
+        </span>
+        <SkillPanel
+          groups={categories[active] ?? [{ name: active, skills: featured }]}
+        />
+      </motion.div>
     </section>
   );
 }

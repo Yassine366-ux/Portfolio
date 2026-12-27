@@ -4,12 +4,6 @@ export type NavItem = {
   id: string;
 };
 
-export type Skill = {
-  name: string;
-  level: number;
-  category: string;
-};
-
 export type Project = {
   title: string;
   description: string;
@@ -32,8 +26,8 @@ export type TimelineItem = {
 export const profile = {
   name: "Yassine Azouanat",
   initials: "YA",
-  role: "Technicien Superieur en Informatique",
-  headline: "Full-stack developer building secure, polished digital products.",
+  role: "Computer Engineering · EMSI Rabat",
+  headline: "Computer Engineering Student & Full-Stack Developer building secure, scalable, and intelligent digital solutions.",
   location: "Kenitra, Morocco",
   birthday: "19/04/2005",
   email: "yassineazouanat8610@gmail.com",
@@ -42,7 +36,7 @@ export const profile = {
   whatsappMessage:
     "Hello%20Yassine,%20I%20saw%20your%20portfolio%20and%20I%20would%20like%20to%20contact%20you.",
   summary:
-    "Computer engineering student with a DUT and current Bachelor studies, focused on full-stack development, API design, data analysis, testing, and maintainable software systems.",
+    "Fourth-year Computer Engineering student at EMSI Rabat with a Bachelor of Technology background. Passionate about full-stack development, mobile applications, database engineering, cloud infrastructure, DevOps, and artificial intelligence.",
   cvHref: "/cv.pdf"
 };
 
@@ -51,7 +45,7 @@ export const whatsappHref = `https://wa.me/${profile.phoneRaw}?text=${profile.wh
 export const socials = [
   {
     label: "LinkedIn",
-    href: "linkedin.com/in/yassine-azouanat-9373a3351",
+    href: "https://linkedin.com/in/yassine-azouanat-9373a3351",
     icon: "linkedin"
   },
   {
@@ -73,10 +67,12 @@ export const socials = [
 
 export const navItems: NavItem[] = [
   { label: "Home", href: "#home", id: "home" },
+  { label: "Projects", href: "#projects", id: "projects" },
   { label: "About", href: "#about", id: "about" },
   { label: "Skills", href: "#skills", id: "skills" },
-  { label: "Projects", href: "#projects", id: "projects" },
   { label: "Experience", href: "#experience", id: "experience" },
+  { label: "Education", href: "#education", id: "education" },
+  { label: "Certifications", href: "#certifications", id: "certifications" },
   { label: "Contact", href: "#contact", id: "contact" }
 ];
 
@@ -92,19 +88,6 @@ export const stats = [
   { value: "7+", label: "Featured projects" },
   { value: "10+", label: "Technologies" },
   { value: "3", label: "Languages" }
-];
-
-export const skills: Skill[] = [
-  { name: "JEE", level: 92, category: "Backend" },
-  { name: "Next.js", level: 90, category: "Frontend" },
-  { name: "React.js", level: 88, category: "Frontend" },
-  { name: "Python", level: 88, category: "Programming" },
-  { name: "SQL", level: 90, category: "Database" },
-  { name: "Express.js", level: 86, category: "Backend" },
-  { name: "C / C++", level: 87, category: "Algorithms" },
-  { name: "JavaScript", level: 80, category: "Frontend" },
-  { name: "REST API", level: 78, category: "Backend" },
-  { name: "Laravel / PHP", level: 74, category: "Backend" }
 ];
 
 export const services = [
@@ -279,11 +262,18 @@ export const experience: TimelineItem[] = [
 
 export const education: TimelineItem[] = [
   {
-    period: "Since Sep 2025",
+    period: "Present",
+    title: "Computer Engineering – Engineering Cycle",
+    organization: "Moroccan School of Engineering Sciences (EMSI) · Rabat, Morocco",
+    description: "I’m in my fourth year, studying software engineering, advanced databases, mobile development and AI alongside system administration, virtualization and IT infrastructure.",
+    tags: ["Fourth year", "Currently studying"]
+  },
+  {
+    period: "Sep 2025 – 2026",
     title: "Bachelor in Computer Engineering Technology and Digital Governance",
     organization: "Ecole Superieure de Technologie, Kenitra",
     description:
-      "Advanced Bachelor studies focused on computer engineering, software systems, digital governance, and professional project delivery.",
+      "Completed a Bachelor of Technology focused on computer engineering, software systems, digital governance, and professional project delivery.",
     tags: ["Bachelor", "Digital Governance", "Computer Engineering"]
   },
   {
@@ -334,7 +324,7 @@ export const contactCards = [
   {
     label: "Phone",
     value: profile.phoneDisplay,
-    href: `tel:${profile.phoneRaw}`,
+    href: `tel:+${profile.phoneRaw}`,
     icon: "phone"
   },
   {

@@ -1,93 +1,58 @@
 "use client";
 
-import {
-  Download,
-  Github,
-  Linkedin,
-  Mail,
-  MessageCircle,
-  Phone,
-  type LucideIcon
-} from "lucide-react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { ArrowDownToLine, ArrowUpRight, Check, Copy, Github, Linkedin, Mail, MessageCircle, Phone, type LucideIcon } from "lucide-react";
 import { GlowButton } from "@/components/ui/glow-button";
-import { SectionHeader } from "@/components/ui/section-header";
-import { SocialLinks } from "@/components/ui/social-links";
+import { Reveal } from "@/components/ui/reveal";
 import { contactCards, profile, whatsappHref } from "@/lib/portfolio-data";
-import { cn } from "@/lib/utils";
 
-const iconMap: Record<(typeof contactCards)[number]["icon"], LucideIcon> = {
-  mail: Mail,
-  phone: Phone,
-  linkedin: Linkedin,
-  github: Github,
-  whatsapp: MessageCircle
-};
+const icons: Record<(typeof contactCards)[number]["icon"], LucideIcon> = { mail: Mail, phone: Phone, linkedin: Linkedin, github: Github, whatsapp: MessageCircle };
 
 export function ContactSection() {
+  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle");
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  async function copyEmail() {
+    clearTimeout(timer.current);
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopyStatus("copied");
+    } catch {
+      setCopyStatus("failed");
+    }
+    timer.current = setTimeout(() => setCopyStatus("idle"), 3000);
+  }
   return (
-    <section id="contact" className="section-shell scroll-mt-28 py-20">
-      <div className="gradient-border glass overflow-hidden rounded-lg p-6 sm:p-8 lg:p-10">
-        <div className="grid gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:items-start">
-          <div>
-            <SectionHeader
-              eyebrow="Contact"
-              title="Ready to build something sharp, secure, and memorable."
-              description="Use email, phone, WhatsApp, LinkedIn, or GitHub. The CV is also available as a direct download."
-              align="left"
-            />
-
-            <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-              <GlowButton href={profile.cvHref} download aria-label="Download CV from contact section">
-                <Download size={18} aria-hidden="true" />
-                Download CV
-              </GlowButton>
-              <GlowButton
-                href={whatsappHref}
-                target="_blank"
-                rel="noreferrer"
-                variant="glass"
-                aria-label="Open WhatsApp with prefilled message"
-              >
-                <MessageCircle size={18} aria-hidden="true" />
-                Contact me on WhatsApp
-              </GlowButton>
-            </div>
-
-            <div className="mt-8">
-              <SocialLinks />
-            </div>
+    <section id="contact" className="section-shell content-section contact-section">
+      <Reveal className="contact-panel">
+        <div className="contact-copy">
+          <p className="eyebrow">Contact</p>
+          <h2>Let&apos;s build<br />something<span className="accent-text">.</span></h2>
+          <p>I&apos;m open to developer opportunities, new projects, and collaboration. Tell me what you have in mind.</p>
+          <div className="contact-primary">
+            <GlowButton href={`mailto:${profile.email}`}>Email me <ArrowUpRight size={17} aria-hidden="true" /></GlowButton>
+            <GlowButton href={profile.cvHref} download variant="glass"><ArrowDownToLine size={17} aria-hidden="true" /> Download CV</GlowButton>
           </div>
-
-          <div className="grid gap-4 sm:grid-cols-2">
-            {contactCards.map((card, index) => {
-              const Icon = iconMap[card.icon];
-              return (
-                <motion.a
-                  key={card.label}
-                  href={card.href}
-                  target={card.href.startsWith("http") ? "_blank" : undefined}
-                  rel={card.href.startsWith("http") ? "noreferrer" : undefined}
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.35 }}
-                  transition={{ duration: 0.45, delay: index * 0.05 }}
-                  className={cn(
-                    "group rounded-lg border border-white/10 bg-white/[0.04] p-5 transition duration-300 hover:-translate-y-1 hover:border-cyanGlow/60 hover:bg-cyanGlow/10 hover:shadow-glow",
-                    card.label === "Email" && "sm:col-span-2"
-                  )}
-                >
-                  <div className="mb-5 grid h-11 w-11 place-items-center rounded bg-cyanGlow/10 text-cyanGlow transition group-hover:bg-cyanGlow group-hover:text-slate-950">
-                    <Icon size={21} aria-hidden="true" />
-                  </div>
-                  <p className="text-sm font-semibold text-slate-500">{card.label}</p>
-                  <p className="mt-2 break-words font-semibold text-white">{card.value}</p>
-                </motion.a>
-              );
-            })}
-          </div>
+          <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="text-link">Contact on WhatsApp <ArrowUpRight size={16} aria-hidden="true" /></a>
         </div>
-      </div>
+        <div className="contact-list">
+          {contactCards.map(card => {
+            const Icon = icons[card.icon];
+            const external = card.href.startsWith("https://");
+            return (
+              <div key={card.label} className="contact-row">
+                <a href={card.href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined}>
+                  <span className="contact-icon"><Icon size={20} aria-hidden="true" /></span>
+                  <span className="contact-meta"><strong>{card.label}</strong><span>{card.value}</span></span>
+                  <ArrowUpRight size={17} className="contact-arrow" aria-hidden="true" />
+                </a>
+                {card.icon === "mail" && <button type="button" className="copy-button" title="Copy email address" aria-label="Copy email address" onClick={copyEmail}>{copyStatus === "copied" ? <Check size={18} aria-hidden="true" /> : <Copy size={18} aria-hidden="true" />}</button>}
+              </div>
+            );
+          })}
+          <p className="copy-status" role="status">{copyStatus === "copied" ? "Email copied." : copyStatus === "failed" ? "Unable to copy automatically. Select the email address to copy it." : ""}</p>
+        </div>
+      </Reveal>
     </section>
   );
 }

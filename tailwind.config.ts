@@ -11,10 +11,11 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        midnight: "#050816",
-        ink: "#0B1120",
-        cyanGlow: "#00D4FF",
-        electricBlue: "#2563EB"
+        midnight: "#101114",
+        ink: "#18191d",
+        cyanGlow: "#c1b7fc",
+        electricBlue: "#8580b8",
+        muted: "var(--muted)"
       },
       boxShadow: {
         glow: "0 0 40px rgba(0, 212, 255, 0.24)",
