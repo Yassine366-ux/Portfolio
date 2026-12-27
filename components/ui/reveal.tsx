@@ -7,11 +7,11 @@ export function Reveal({ children, className, delay = 0, eager = false }: {
   children: ReactNode; className?: string; delay?: number; eager?: boolean;
 }) {
   const reducedMotion = useReducedMotion();
-  const end = { opacity: 1, y: 0 };
+  const end = { opacity: 1, y: 0, filter: "blur(0px)" };
   return (
     <motion.div
       className={`reveal ${className ?? ""}`}
-      initial={{ opacity: 0.82, y: 18 }}
+      initial={{ opacity: 0.82, y: 24, filter: "blur(2px)" }}
       animate={eager ? end : undefined}
       whileInView={eager ? undefined : end}
       viewport={{ once: true, amount: 0.12 }}

@@ -1,5 +1,6 @@
 import { Footer } from "@/components/footer";
 import { Navbar } from "@/components/navbar";
+import { AvailabilitySection } from "@/components/sections/availability";
 import { AboutSection } from "@/components/sections/about";
 import { ContactSection } from "@/components/sections/contact";
 import { ExperienceTimeline } from "@/components/sections/timeline";
@@ -17,9 +18,10 @@ export function PortfolioPage() {
       <Navbar />
       <main id="main-content">
         <Hero />
-        <StatsSection />
-        <AboutSection />
+        <AvailabilitySection />
         <ProjectsSection />
+        <AboutSection />
+        <StatsSection />
         <SkillsSection />
         <ServicesSection />
         <ExperienceTimeline />

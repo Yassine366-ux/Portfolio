@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowDownToLine, ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowDownToLine, ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 import { navItems, profile } from "@/lib/portfolio-data";
 import { useActiveSection } from "@/hooks/use-active-section";
 
@@ -10,10 +10,29 @@ const sectionIds = navItems.map(({ id }) => id);
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
   const active = useActiveSection(sectionIds);
   const reduced = useReducedMotion();
   const menuButton = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let saved: string | null = null;
+    try { saved = window.localStorage.getItem("ya-portfolio-theme"); } catch { /* Theme still works without browser storage. */ }
+    if (saved === "light") {
+      setTheme("light");
+      document.documentElement.dataset.theme = "light";
+      document.documentElement.classList.remove("dark");
+    }
+  }, []);
+
+  function toggleTheme() {
+    const next = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    document.documentElement.dataset.theme = next;
+    document.documentElement.classList.toggle("dark", next === "dark");
+    try { window.localStorage.setItem("ya-portfolio-theme", next); } catch { /* Keep the current theme for this visit. */ }
+  }
 
   useEffect(() => {
     if (!open) return;
@@ -50,6 +69,7 @@ export function Navbar() {
             </a>
           ))}
         </div>
+        <button type="button" className="theme-toggle" aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"} onClick={toggleTheme}>{theme === "dark" ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}</button>
         <a className="nav-cv" href={profile.cvHref} download><ArrowDownToLine size={15} aria-hidden="true" /> CV</a>
         <button ref={menuButton} type="button" className="menu-toggle" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}
           aria-controls="mobile-navigation" onClick={() => setOpen(value => !value)}>
