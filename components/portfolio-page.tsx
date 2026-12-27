@@ -1,3 +1,5 @@
+import { CursorHalo } from "@/components/ui/cursor-halo";
+import { Certifications } from "@/components/sections/certifications";
 import { Footer } from "@/components/footer";
 import { Navbar } from "@/components/navbar";
 import { AvailabilitySection } from "@/components/sections/availability";
@@ -25,10 +27,12 @@ export function PortfolioPage() {
         <SkillsSection />
         <ServicesSection />
         <ExperienceTimeline />
+        <Certifications />
         <TestimonialsSection />
         <ContactSection />
       </main>
       <Footer />
+      <CursorHalo />
     </>
   );
 }

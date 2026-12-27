@@ -16,8 +16,9 @@ export function AboutSection() {
       <SectionHeader eyebrow="About" title="Engineering with intention." />
       <div className="about-grid">
         <Reveal className="about-copy">
-          <p className="about-lead">I enjoy turning structured ideas into polished web experiences, secure APIs, and tested systems that feel fast and dependable.</p>
-          <p>{profile.summary}</p>
+          <p className="about-lead">I’m Yassine Azouanat, a fourth-year Computer Engineering student at the Moroccan School of Engineering Sciences (EMSI) in Rabat.</p>
+          <p>After completing my Bachelor of Technology, I began exploring how the applications I build depend on the systems behind them. My interests range from web and mobile development to relational and NoSQL databases, virtualization and cloud infrastructure.</p>
+          <p>I enjoy building secure, maintainable applications. I’m also exploring how DevOps and machine learning can help teams run reliable services and make better use of their data.</p>
           <div className="fact-list">
             <div><MapPin size={19} aria-hidden="true" /><span>Based in</span><strong>{profile.location}</strong></div>
             <div><GraduationCap size={19} aria-hidden="true" /><span>Speciality</span><strong>{profile.role}</strong></div>

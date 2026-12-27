@@ -8,7 +8,7 @@ function TimelineList({ items, icon: Icon }: { items: TimelineItem[]; icon: Luci
     <div className="timeline-list">
       {items.map((item, index) => (
         <Reveal key={item.title} className="timeline-reveal" delay={index * 0.05}>
-          <article className="timeline-item">
+          <article className="timeline-item" data-current={item.period === "Present" || undefined}>
             <div className="timeline-period"><span className="timeline-icon"><Icon size={19} aria-hidden="true" /></span><span>{item.period}</span></div>
             <div className="timeline-content"><h3>{item.title}</h3><p className="organization">{item.organization}</p><p className="timeline-description">{item.description}</p>
               <ul className="tag-list" aria-label="Technologies and topics">{item.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>

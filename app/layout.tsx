@@ -2,14 +2,16 @@ import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/manrope";
 import "./globals.css";
 
+const pageTitle = "Yassine Azouanat | Full-Stack Developer & Computer Engineering Student";
+const pageDescription = "Yassine Azouanat, fourth-year Computer Engineering student at EMSI Rabat and Full-Stack Developer with interests in mobile development, databases, DevOps, cloud infrastructure, and machine learning.";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://yassine-azouanat.dev"),
   title: {
-    default: "Yassine Azouanat | Full Stack Developer Portfolio",
+    default: pageTitle,
     template: "%s | Yassine Azouanat"
   },
-  description:
-    "Premium developer portfolio for Yassine Azouanat, a computer engineering student focused on full-stack web development, secure APIs, testing, and digital products.",
+  description: pageDescription,
   keywords: [
     "Yassine Azouanat",
     "Full Stack Developer",
@@ -23,9 +25,8 @@ export const metadata: Metadata = {
   authors: [{ name: "Yassine Azouanat" }],
   creator: "Yassine Azouanat",
   openGraph: {
-    title: "Yassine Azouanat | Full Stack Developer",
-    description:
-      "Modern portfolio showcasing full-stack projects, secure APIs, testing work, education, and professional experience.",
+    title: pageTitle,
+    description: pageDescription,
     url: "https://yassine-azouanat.dev",
     siteName: "Yassine Azouanat Portfolio",
     images: [
@@ -41,9 +42,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Yassine Azouanat | Full Stack Developer",
-    description:
-      "Computer engineering portfolio with full-stack, API, testing, and software design projects.",
+    title: pageTitle,
+    description: pageDescription,
     images: ["/assets/profile-orbit.svg"]
   },
   alternates: {

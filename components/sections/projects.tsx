@@ -1,5 +1,6 @@
 "use client";
 
+import { TechnologyIcon } from "@/components/ui/technology-icon";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
@@ -63,7 +64,7 @@ function ProjectDialog({ project, onClose }: { project: Project; onClose: () => 
           <h3>Overview</h3>
           <p className="project-description">{project.description}</p>
           <h3>Technology stack</h3>
-          <ul className="tag-list" aria-label="Technologies">{project.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
+          <ul className="tag-list" aria-label="Technologies">{project.tags.map(tag => <li key={tag} className="project-tech"><TechnologyIcon name={tag} size={18}/>{tag}</li>)}</ul>
           <ProjectLinks project={project} onContact={onClose} />
         </div>
       </motion.div>
@@ -81,7 +82,7 @@ function ProjectCard({ project, index, onOpen }: { project: Project; index: numb
             <span className="project-image-label">View project <ArrowUpRight size={14} aria-hidden="true" /></span>
           </div>
           <div className="project-card-body">
-            <div><h3>{project.title}</h3><p className="project-card-meta">{project.metric} · {project.tags.slice(0, 2).join(" · ")}</p></div>
+            <div><h3>{project.title}</h3><p className="project-card-meta">{project.tags.map(tag => <span className="project-tech" key={tag}><TechnologyIcon name={tag} size={17}/>{tag}</span>)}</p></div>
             <span className="project-expand" aria-hidden="true"><Plus size={21} /></span>
           </div>
         </button>
