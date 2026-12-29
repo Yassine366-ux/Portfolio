@@ -1,5 +1,7 @@
 "use client";
 
+import { zabbix } from "@/lib/zabbix";
+import { ZabbixDetails, ZabbixFeature } from "./zabbix";
 import { TechnologyIcon } from "@/components/ui/technology-icon";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
@@ -9,16 +11,18 @@ import { Reveal } from "@/components/ui/reveal";
 import { SectionHeader } from "@/components/ui/section-header";
 import { projects, socials, type Project } from "@/lib/portfolio-data";
 
-const filters = ["All projects", "Web applications", "APIs & algorithms", "Testing & security"] as const;
+const filters = ["All projects", "DevOps & Infrastructure", "Web applications", "APIs & algorithms", "Testing & security"] as const;
 type Filter = typeof filters[number];
 const groups: Record<string, Filter> = {
+  [zabbix.metric]: "DevOps & Infrastructure",
   "Storefront": "Web applications", "Live API": "Web applications", "Reservation": "Web applications", "Full Stack": "Web applications",
   "Secure CRUD": "APIs & algorithms", "C Solver": "APIs & algorithms",
   "QA Flow": "Testing & security", "Traffic Analysis": "Testing & security"
 };
-const orderedProjects = [...projects.slice(-2).reverse(), ...projects.slice(0, -2)];
+const orderedProjects = [zabbix, ...projects.slice(-2).reverse(), ...projects.slice(0, -2)];
 
 function ProjectLinks({ project, onContact }: { project: Project; onContact?: () => void }) {
+  if (!project.demoHref || !project.codeHref) return null;
   const hasDemo = project.demoHref !== "#contact";
   const hasRepo = project.codeHref !== socials[1].href;
   return (
@@ -50,7 +54,7 @@ function ProjectDialog({ project, onClose }: { project: Project; onClose: () => 
     };
   }, []);
   return (
-    <dialog ref={dialogRef} className="project-dialog" aria-labelledby="project-dialog-title"
+    <dialog ref={dialogRef} className={project === zabbix ? "project-dialog monitoring-dialog" : "project-dialog"} aria-labelledby="project-dialog-title"
       onCancel={event => { event.preventDefault(); onClose(); }}
       onClick={event => { if (event.target === event.currentTarget) onClose(); }}>
       <motion.div className="project-dialog-content" initial={reduced ? false : { opacity: 0, y: 22, scale: .97 }}
@@ -60,12 +64,14 @@ function ProjectDialog({ project, onClose }: { project: Project; onClose: () => 
           <button ref={closeRef} type="button" className="dialog-close" onClick={onClose} aria-label="Close project details"><X size={21} aria-hidden="true" /></button>
         </header>
         <div className="project-dialog-body">
+          {project === zabbix ? <ZabbixDetails /> : <>
           <div className="project-dialog-image"><Image src={project.image} alt={`Project visual for ${project.title}`} fill loading="eager" sizes="(max-width: 760px) 90vw, 660px" className="project-image" /></div>
           <h3>Overview</h3>
           <p className="project-description">{project.description}</p>
           <h3>Technology stack</h3>
           <ul className="tag-list" aria-label="Technologies">{project.tags.map(tag => <li key={tag} className="project-tech"><TechnologyIcon name={tag} size={18}/>{tag}</li>)}</ul>
           <ProjectLinks project={project} onContact={onClose} />
+          </>}
         </div>
       </motion.div>
     </dialog>
@@ -73,6 +79,7 @@ function ProjectDialog({ project, onClose }: { project: Project; onClose: () => 
 }
 
 function ProjectCard({ project, index, onOpen }: { project: Project; index: number; onOpen: () => void }) {
+  if (project === zabbix) return <ZabbixFeature onOpen={onOpen} />;
   return (
     <Reveal className="project-reveal" delay={(index % 2) * 0.07}>
       <article className="project-card">
@@ -98,7 +105,7 @@ export function ProjectsSection() {
 
   return (
     <section id="projects" className="section-shell content-section projects-section">
-      <SectionHeader eyebrow="Portfolio" title="Selected projects." align="center" description="A selection of full-stack applications, secure APIs, interactive experiences, and academic engineering projects." />
+      <SectionHeader eyebrow="Portfolio" title="Selected projects." align="center" description="Full-stack applications, secure APIs and infrastructure monitoring projects." />
       <div className="project-filter-row">
         <div className="project-filters" role="group" aria-label="Filter projects">
           {filters.map(item => <button key={item} type="button" aria-pressed={filter === item} onClick={() => setFilter(item)}>{item}</button>)}
