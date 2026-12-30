@@ -1,7 +1,9 @@
 "use client";
 
 import { zabbix } from "@/lib/zabbix";
-import { ZabbixDetails, ZabbixFeature } from "./zabbix";
+import { FeaturedProject } from "./featured-project";
+import { restoDash, RestoDashDetails } from "./restodash";
+import { ZabbixDetails } from "./zabbix";
 import { TechnologyIcon } from "@/components/ui/technology-icon";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
@@ -14,12 +16,13 @@ import { projects, socials, type Project } from "@/lib/portfolio-data";
 const filters = ["All projects", "DevOps & Infrastructure", "Web applications", "APIs & algorithms", "Testing & security"] as const;
 type Filter = typeof filters[number];
 const groups: Record<string, Filter> = {
+  [restoDash.metric]: "Web applications",
   [zabbix.metric]: "DevOps & Infrastructure",
   "Storefront": "Web applications", "Live API": "Web applications", "Reservation": "Web applications", "Full Stack": "Web applications",
   "Secure CRUD": "APIs & algorithms", "C Solver": "APIs & algorithms",
   "QA Flow": "Testing & security", "Traffic Analysis": "Testing & security"
 };
-const orderedProjects = [zabbix, ...projects.slice(-2).reverse(), ...projects.slice(0, -2)];
+const orderedProjects = [restoDash, zabbix, ...projects.slice(-2).reverse(), ...projects.slice(0, -2)];
 
 function ProjectLinks({ project, onContact }: { project: Project; onContact?: () => void }) {
   if (!project.demoHref || !project.codeHref) return null;
@@ -54,7 +57,7 @@ function ProjectDialog({ project, onClose }: { project: Project; onClose: () => 
     };
   }, []);
   return (
-    <dialog ref={dialogRef} className={project === zabbix ? "project-dialog monitoring-dialog" : "project-dialog"} aria-labelledby="project-dialog-title"
+    <dialog ref={dialogRef} className={project === zabbix || project === restoDash ? "project-dialog monitoring-dialog" : "project-dialog"} aria-labelledby="project-dialog-title"
       onCancel={event => { event.preventDefault(); onClose(); }}
       onClick={event => { if (event.target === event.currentTarget) onClose(); }}>
       <motion.div className="project-dialog-content" initial={reduced ? false : { opacity: 0, y: 22, scale: .97 }}
@@ -64,7 +67,10 @@ function ProjectDialog({ project, onClose }: { project: Project; onClose: () => 
           <button ref={closeRef} type="button" className="dialog-close" onClick={onClose} aria-label="Close project details"><X size={21} aria-hidden="true" /></button>
         </header>
         <div className="project-dialog-body">
-          {project === zabbix ? <ZabbixDetails /> : <>
+          {project === zabbix ? <ZabbixDetails /> : project === restoDash ? <>
+            <RestoDashDetails />
+            <ProjectLinks project={project} onContact={onClose} />
+          </> : <>
           <div className="project-dialog-image"><Image src={project.image} alt={`Project visual for ${project.title}`} fill loading="eager" sizes="(max-width: 760px) 90vw, 660px" className="project-image" /></div>
           <h3>Overview</h3>
           <p className="project-description">{project.description}</p>
@@ -79,7 +85,17 @@ function ProjectDialog({ project, onClose }: { project: Project; onClose: () => 
 }
 
 function ProjectCard({ project, index, onOpen }: { project: Project; index: number; onOpen: () => void }) {
-  if (project === zabbix) return <ZabbixFeature onOpen={onOpen} />;
+  if (project === restoDash || project === zabbix) {
+    const restaurant = project === restoDash;
+    return (
+      <FeaturedProject
+        project={project}
+        onOpen={onOpen}
+        alt={restaurant ? "RestoDash menu with dish photos, prices and availability" : "Zabbix dashboard showing VM availability, resource usage and network traffic"}
+        summary={restaurant ? project.description : "Monitoring two Ubuntu VMs on Hyper-V with passive agent checks and independent ICMP probes."}
+      />
+    );
+  }
   return (
     <Reveal className="project-reveal" delay={(index % 2) * 0.07}>
       <article className="project-card">
