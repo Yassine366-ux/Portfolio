@@ -91,7 +91,7 @@ function ProjectCard({ project, index, onOpen }: { project: Project; index: numb
       <FeaturedProject
         project={project}
         onOpen={onOpen}
-        alt={restaurant ? "RestoDash floor plan showing table availability across four dining areas" : "Zabbix dashboard showing VM availability, resource usage and network traffic"}
+        alt={restaurant ? "RestoDash menu and logo beside a Moroccan chicken dish with olives" : "Zabbix dashboard showing VM availability, resource usage and network traffic"}
         summary={restaurant ? project.description : "Monitoring two Ubuntu VMs on Hyper-V with passive agent checks and independent ICMP probes."}
       />
     );
