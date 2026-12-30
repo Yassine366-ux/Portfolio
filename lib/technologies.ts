@@ -137,6 +137,8 @@ export const brands: Record<string, readonly [string, string]> = {
   Fedora: ["fedora.svg", "#51a2da"],
   Windows: ["windows11.svg", "#0078d4"],
   SSH: ["ssh.svg", "#4c97a6"],
+  MariaDB: ["mariadb.svg", "#0088a2"],
+  Apache: ["apache.svg", "#d22128"],
   Zabbix: ["zabbix.svg", "#d40000"],
   NumPy: ["numpy.svg", "#4dabcf"],
   pandas: ["pandas.svg", "#e70488"],

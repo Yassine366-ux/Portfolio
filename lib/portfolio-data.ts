@@ -8,9 +8,9 @@ export type Project = {
   title: string;
   description: string;
   tags: string[];
-  accent: string;
-  demoHref: string;
-  codeHref: string;
+  accent?: string;
+  demoHref?: string;
+  codeHref?: string;
   metric: string;
   image: string;
 };
