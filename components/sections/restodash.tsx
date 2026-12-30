@@ -8,7 +8,7 @@ export const restoDash: Project = {
   title: "RestoDash",
   metric: "Full-stack web application",
   description: "A French-language restaurant app that helps staff reserve tables, take orders and track payments while managers monitor sales and ingredient stocks.",
-  image: folder + "floor-plan.png",
+  image: folder + "cover.webp",
   accent: "linear-gradient(145deg, #183d36, #121618)",
   tags: ["C#", "ASP.NET Core", "Microsoft SQL Server", "Bootstrap"],
   codeHref: "https://github.com/Yassine366-ux/RestoDash",
@@ -18,23 +18,13 @@ export const restoDash: Project = {
 const screens = [
   {
     src: restoDash.image,
-    title: "Interactive floor plan",
-    caption: "Staff can check table capacity and availability across the main dining room, terrace, VIP area and family area.",
+    title: "Restaurant menu",
+    caption: "Staff can search by dish or category and check prices and availability at a glance.",
   },
   {
-    src: folder + "sales.png",
-    title: "Sales dashboard",
-    caption: "The dashboard shows seven days of payments alongside low-stock alerts. Figures shown are demonstration data.",
-  },
-  {
-    src: folder + "recipes.png",
-    title: "Recipes and costs",
-    caption: "Each recipe lists ingredient quantities, preparation steps and the ingredient cost per serving.",
-  },
-  {
-    src: folder + "inventory.png",
-    title: "Inventory",
-    caption: "Staff can compare stock levels with minimum quantities and check expiry dates.",
+    src: folder + "dashboard.webp",
+    title: "Service dashboard",
+    caption: "The dashboard brings together recent orders, payments and stock alerts. This example uses test data.",
   },
 ];
 
